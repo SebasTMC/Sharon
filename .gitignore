@@ -1,0 +1,15 @@
+node_modules/
+.astro/
+dist/
+.env*
+public/fotos/*
+!public/fotos/.gitkeep
+public/musica/*
+!public/musica/.gitkeep
+test-results/
+playwright-report/
+.pruebas/
+public/assets/medios/
+*.log
+.DS_Store
+Thumbs.db

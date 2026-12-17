@@ -1,0 +1,30 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Portada from '../components/Portada.astro';
+import Bienvenida from '../components/Bienvenida.astro';
+import Controles from '../components/Controles.astro';
+import Album from '../components/Album.astro';
+import Cartas from '../components/Cartas.astro';
+import Paisajes from '../components/Paisajes.astro';
+import Final from '../components/Final.astro';
+import { regalo } from '../config/personalizacion';
+const s = regalo.secciones;
+---
+
+<Pagina>
+  {s.portada && <Portada />}
+  <main id="historia" hidden={s.portada} tabindex="-1">
+    <Controles />
+    {!s.portada && (
+      <h1 class="solo-lector">
+        {regalo.titulos.portada}, {regalo.destinataria}
+      </h1>
+    )}
+    {s.bienvenida && <Bienvenida />}
+    {s.album && <Album />}
+    <Cartas />
+    <Paisajes />
+    {s.final && <Final />}
+    <footer>{regalo.pie}</footer>
+  </main>
+</Pagina>

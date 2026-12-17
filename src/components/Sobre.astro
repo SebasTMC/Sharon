@@ -1,0 +1,22 @@
+---
+import { recurso } from '../config/recursos';
+import { regalo } from '../config/personalizacion';
+const { portada = false } = Astro.props;
+---
+
+<div class="sobre" aria-hidden="true">
+  <img
+    width="1100"
+    height="666"
+    src={recurso('sobre.webp')}
+    alt=""
+    fetchpriority={portada ? 'high' : 'auto'}
+  />
+  <div class="interior"></div>
+  <div class="solapa"></div>
+  <div class="tarjetita">
+    <span>Para {regalo.destinataria}</span>
+  </div>
+  <div class="bolsillo"></div>
+  <img class="sello" width="1100" height="666" src={recurso('sobre.webp')} alt="" />
+</div>

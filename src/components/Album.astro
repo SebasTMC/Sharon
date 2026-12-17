@@ -1,0 +1,89 @@
+---
+import { ChevronLeft, ChevronRight, Heart, X, Maximize2 } from '@lucide/astro';
+import { regalo as r } from '../config/personalizacion';
+import { medios, recurso } from '../config/recursos';
+const fotos = medios.fotos;
+const flechas = [ChevronLeft, ChevronRight];
+---
+
+<section id="album" class="capitulo">
+  <div data-entrada>
+    <span class="antetitulo">Para guardar</span>
+    <h2>{r.titulos.album}</h2>
+    <p>{r.recuerdos[0]}</p>
+  </div>
+  {fotos.length > 0 ? (
+    <div
+      class="carrusel"
+      aria-roledescription="carrusel"
+      aria-label="Álbum de fotografías"
+      role="region"
+      data-entrada
+    >
+      <div class="pila">
+        {fotos.map((foto, i) => (
+          <button
+            class="polaroid"
+            data-grande={recurso('medios/' + foto.src)}
+            data-pie={r.recuerdos[(i + 1) % r.recuerdos.length]}
+            aria-label={'Ampliar foto ' + (i + 1)}
+            hidden={i > 0}
+          >
+            <img
+              src={recurso('medios/' + foto.mini)}
+              loading="lazy"
+              alt={'Recuerdo ' + (i + 1)}
+              width={foto.ancho}
+              height={foto.alto}
+            />
+            <Maximize2 size={17} />
+          </button>
+        ))}
+      </div>
+      <p id="pie" aria-live="polite"></p>
+      {fotos.length > 1 && (
+        <div class="flechas">
+          <button class="redondo" data-paso="-1" aria-label="Foto anterior">
+            <ChevronLeft />
+          </button>
+          <span id="cuenta"></span>
+          <button class="redondo" data-paso="1" aria-label="Foto siguiente">
+            <ChevronRight />
+          </button>
+        </div>
+      )}
+      <dialog id="visor" aria-label="Fotografía ampliada">
+        <button class="cerrar" aria-label="Cerrar fotografía">
+          <X />
+        </button>
+        <img alt="Recuerdo" />
+        <div class="flechas">
+          {fotos.length > 1 &&
+            flechas.map((F, i) => (
+              <button
+                data-paso={i ? '1' : '-1'}
+                aria-label={i ? 'Siguiente' : 'Anterior'}
+                class="redondo"
+              >
+                <F />
+              </button>
+            ))}
+        </div>
+        <p></p>
+      </dialog>
+    </div>
+  ) : (
+    <div class="postales" data-entrada>
+      <div class="postal">
+        <span>Para {r.destinataria}</span>
+        <Heart size={23} />
+      </div>
+      <div class="postal">
+        <span>{r.recuerdos[3]}</span>
+      </div>
+    </div>
+  )}
+  <button class="adorno" data-secreto={r.secretos.album} aria-label="Una dedicatoria en el álbum">
+    <Heart size={18} fill="currentColor" />
+  </button>
+</section>

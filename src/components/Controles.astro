@@ -1,0 +1,70 @@
+---
+import { Menu, EighthNotes, Play, Pause, SkipForward, Volume2, X, Heart } from '@lucide/astro';
+import { regalo as r } from '../config/personalizacion';
+import { medios, recurso } from '../config/recursos';
+const secciones = Object.keys(r.secciones) as (keyof typeof r.secciones)[];
+---
+
+<div class="flotantes">
+  <button class="redondo" id="indice" aria-label="Ir a una sección" aria-haspopup="dialog">
+    <Menu />
+  </button>
+  {medios.musica.length > 0 && r.musica.activa && (
+    <div
+      id="musica"
+      data-lista={JSON.stringify(medios.musica.map((f) => recurso('medios/' + f)))}
+      data-prefs={JSON.stringify(r.musica)}
+    >
+      <audio preload="none"></audio>
+      <button
+        class="redondo"
+        id="mezclador"
+        aria-label="Controles de música"
+        aria-expanded="false"
+        aria-controls="reproductor"
+      >
+        <EighthNotes size={19} />
+      </button>
+      <div id="reproductor" hidden>
+        <p aria-live="polite"></p>
+        <button id="tocar" aria-label="Reproducir">
+          <Play />
+          <Pause />
+        </button>
+        {medios.musica.length > 1 && (
+          <button id="siguiente" aria-label="Siguiente canción">
+            <SkipForward size={21} />
+          </button>
+        )}
+        <label>
+          <Volume2 size={18} />
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={Math.round(r.musica.volumen * 100)}
+            aria-label="Volumen"
+          />
+        </label>
+      </div>
+    </div>
+  )}
+</div>
+<dialog id="menu" class="nota" aria-label="Ir a una sección">
+  <button class="cerrar" aria-label="Cerrar menú">
+    <X />
+  </button>
+  <nav>
+    {secciones.map(
+      (id) => id !== 'portada' && r.secciones[id] && <a href={'#' + id}>{r.titulos[id]}</a>,
+    )}
+  </nav>
+</dialog>
+<dialog id="mensaje" class="nota" aria-labelledby="asunto">
+  <button class="cerrar" aria-label="Cerrar mensaje">
+    <X />
+  </button>
+  <Heart size={26} fill="currentColor" class="corazon" />
+  <h3 id="asunto"></h3>
+  <p></p>
+</dialog>

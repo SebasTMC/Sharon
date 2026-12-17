@@ -1,0 +1,40 @@
+---
+import { regalo as r } from '../config/personalizacion';
+import { recurso } from '../config/recursos';
+import '../styles/base.css';
+import '../styles/portada.css';
+import '../styles/capitulos.css';
+import '../styles/paisajes.css';
+
+const variables = Object.entries(r.colores)
+  .map(([k, v]) => '--' + k + ':' + v)
+  .join(';');
+const fondos = ['jardin', 'cielo', 'papel', 'flores']
+  .map((k) => '--' + k + ':url("' + recurso(k + (k === 'papel' ? '.svg' : '.webp')) + '")')
+  .join(';');
+---
+
+<!doctype html>
+<html
+  lang="es-MX"
+  style={variables + ';' + fondos}
+  data-animar={String(r.animaciones.activas)}
+  data-velocidad={r.animaciones.velocidad}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={r.colores.crema} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href={recurso('flor.svg')} />
+    <link rel="preload" href={recurso('jardin.webp')} as="image" />
+    <title>{r.titulos.portada}, {r.destinataria}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/experiencia';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import { regalo } from '../config/personalizacion';
+const { cantidad = 32 } = Astro.props;
+---
+
+{regalo.animaciones.particulas && (
+  <div class="luces" aria-hidden="true">
+    {Array.from({ length: cantidad }, (_, i) => (
+      <i
+        style={`left:${(i * 31.17 + 6) % 98}%;top:${(i * 47.213 + 7) % 98}%;--tam:${i % 4 === 0 ? 12 + (i % 11) : 3 + (i % 4)}px;--t:${4 + (i % 5)}s;--d:-${i * 1.8}s`}
+      ></i>
+    ))}
+  </div>
+)}

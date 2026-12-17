@@ -1,0 +1,31 @@
+---
+import { RotateCcw, MailOpen } from '@lucide/astro';
+import { regalo as r } from '../config/personalizacion';
+---
+
+<section class="capitulo marco" id="final">
+  <div class="despedida">
+    <span class="antetitulo" data-entrada>
+      Con cariño
+    </span>
+    <p data-entrada>{r.despedida[0]}</p>
+    <p data-entrada>{r.despedida[1]}</p>
+    <h2 data-entrada>{r.titulos.final}</h2>
+    <p data-entrada>{r.despedida[2]}</p>
+    <button class="firma" data-entrada data-secreto={r.secretos.firma}>
+      {r.firma}
+    </button>
+    <div class="acciones" data-entrada>
+      <button class="boton" id="repetir">
+        <RotateCcw size={18} />
+        Volver a vivir la sorpresa
+      </button>
+      {r.secciones.carta && (
+        <button class="boton secundario" id="releer">
+          <MailOpen size={18} />
+          Volver a leer mi carta
+        </button>
+      )}
+    </div>
+  </div>
+</section>

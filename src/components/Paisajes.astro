@@ -1,0 +1,85 @@
+---
+import { Flower2 } from '@lucide/astro';
+import { regalo as r } from '../config/personalizacion';
+import Luces from './Luces.astro';
+const puntos = [
+  [50, 34],
+  [7, 47],
+  [20, 15],
+  [33, 76],
+  [66, 63],
+  [79, 18],
+  [92, 58],
+];
+const orden = [0, 1, 2, 3, 4, 5, 1, 3, 2, 0];
+---
+
+{r.secciones.jardin && (
+  <section class="capitulo" id="jardin">
+    <div data-entrada>
+      <span class="antetitulo">Para tu nuevo año</span>
+      <h2>{r.titulos.jardin}</h2>
+      <p>Toca cada flor para descubrir un deseo.</p>
+    </div>
+    <p class="revelacion" id="flor-texto" aria-live="polite"></p>
+    <div class="prado">
+      {r.deseos.map((texto, i) => {
+        const n = orden[i % orden.length];
+        return (
+          <div
+            class="plantita"
+            style={`--x:${(n % 3) * 50}%;--y:${n < 3 ? 0 : 100}%;--alto:${[44, 64, 49, 77, 57, 70, 42, 68, 50, 62][i % 10]}%;--giro:${i % 2 ? 9 : -9}deg`}
+          >
+            <span class="tallo"></span>
+            <button class="flor" data-texto={texto} aria-label={'Flor ' + (i + 1)} aria-pressed="false">
+              <span class="petalos" aria-hidden="true"></span>
+            </button>
+          </div>
+        );
+      })}
+      <button class="oculta" aria-label="Una florecita escondida" data-secreto={r.secretos.flor}>
+        <Flower2 size={19} />
+      </button>
+    </div>
+  </section>
+)}
+{r.secciones.cielo && (
+  <section class="capitulo" id="cielo">
+    <Luces cantidad={66} />
+    <i class="fugaz"></i>
+    <div data-entrada>
+      <h2>{r.titulos.cielo}</h2>
+      <p>Toca las estrellas. La más brillante guarda algo especial.</p>
+    </div>
+    <div class="constelacion" data-entrada>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline
+          points="7,47 20,15 33,76 50,34 66,63 79,18 92,58"
+          fill="none"
+          stroke="#ffe4b5"
+          stroke-width=".27"
+          opacity=".58"
+        />
+      </svg>
+      {r.estrellas.map((texto, i) => (
+        <button
+          class="estrella"
+          data-texto={texto}
+          aria-pressed="false"
+          aria-label={i ? 'Estrella ' + (i + 1) : 'Estrella principal'}
+          style={`left:${puntos[i][0]}%;top:${puntos[i][1]}%;--d:-${i * 0.75}s`}
+        >
+          <i></i>
+        </button>
+      ))}
+    </div>
+    <p class="revelacion" id="estrella-texto" aria-live="polite"></p>
+    <canvas
+      id="firmamento"
+      width="1100"
+      height="220"
+      aria-label={r.destinataria.toUpperCase()}
+      role="img"
+    ></canvas>
+  </section>
+)}

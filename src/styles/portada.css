@@ -1,0 +1,302 @@
+.marco {
+  background:
+    var(--jardin) center/100% 100% no-repeat,
+    var(--crema);
+}
+#portada {
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 26px 12px 12px;
+}
+#portada .luces {
+  mask-image: radial-gradient(ellipse min(28vw, 370px) 55% at center, transparent 68%, black);
+}
+@media (max-width: 920px) {
+  #portada .luces {
+    mask-image: radial-gradient(ellipse 62% 48%, transparent 68%, black);
+  }
+}
+.presentacion {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.presentacion h1 {
+  width: 100%;
+  font-weight: 400;
+}
+.presentacion .antetitulo {
+  color: #8e4d5e;
+}
+.nombre {
+  display: block;
+  position: relative;
+  width: max-content;
+  max-width: 87%;
+  margin: clamp(20px, 3.5svh, 38px) auto 0;
+  font: 400 clamp(6rem, min(11.5vw, 16.5svh), 11rem)/1 var(--cursiva);
+  color: var(--acento);
+  padding: 0 0.12em 0.02em;
+}
+.trazo {
+  position: absolute;
+  width: 0.44em;
+  right: -0.34em;
+  top: 22%;
+  stroke: #c5964c;
+  stroke-width: 2.1;
+  fill: none;
+  stroke-linecap: round;
+  transform: rotate(11deg);
+}
+.regalito {
+  width: clamp(305px, min(39vw, 52svh), 540px);
+  position: relative;
+  margin: -1.9svh auto 1.5svh;
+  cursor: pointer;
+}
+.sobre {
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 15px 13px #7f35362e) drop-shadow(0 3px 2px #9e565427);
+  perspective: 1000px;
+  isolation: isolate;
+}
+.regalito .sobre {
+  animation: respirar 5s ease-in-out infinite;
+}
+@keyframes respirar {
+  50% {
+    transform: translateY(-5px) rotate(0.6deg);
+  }
+}
+.sobre img {
+  display: block;
+  pointer-events: none;
+}
+.sobre > div,
+.sello {
+  position: absolute;
+  opacity: 0;
+}
+.interior,
+.solapa,
+.bolsillo {
+  inset: 17% 13.48% 11.1% 13.45%;
+  border-radius: 5px;
+}
+.interior {
+  background: var(--papel), linear-gradient(#d79994, #efbfb5);
+  clip-path: polygon(0 0, 100% 0, 100% 39%, 50% 94%, 0 41%);
+}
+.solapa {
+  background: var(--papel), linear-gradient(140deg, #ffdccb, #e6aca5);
+  transform-origin: center top;
+  clip-path: polygon(0 0, 100% 0, 98% 12%, 50% 72%, 2% 12%);
+}
+.tarjetita {
+  inset: 24% 16% 14%;
+  background: var(--papel), var(--crema);
+  display: grid;
+  place-items: start center;
+  padding-top: 5%;
+  outline: 1px solid var(--oro);
+  outline-offset: -6px;
+  container-type: inline-size;
+}
+.tarjetita span {
+  font: 400 15cqw var(--cursiva);
+  color: var(--acento);
+}
+.bolsillo {
+  background:
+    var(--papel),
+    linear-gradient(144deg, transparent 49%, #df9f92 50%, #fad2c6 50.7%) top right/50% 100% no-repeat,
+    linear-gradient(216deg, transparent 49%, #df9f92 50%, #fad2c6 50.7%) top left/50.1% 100% no-repeat,
+    #efc0b5;
+  clip-path: polygon(0 0, 3% 14%, 50% 72%, 97% 14%, 100% 0, 100% 100%, 0 100%);
+}
+.sello {
+  inset: 0;
+  clip-path: ellipse(7.25% 12% at 49.65% 60.4%);
+  z-index: 1;
+}
+.destello {
+  --tam: 24px;
+  left: 4%;
+  top: 14%;
+  --d: -1s;
+}
+.destello:nth-of-type(2) {
+  left: 13%;
+  top: -2%;
+  --tam: 13px;
+  --d: -3.2s;
+}
+.destello:nth-of-type(3) {
+  left: 90%;
+  top: 6%;
+  --tam: 29px;
+  --d: -2s;
+}
+.destello:nth-of-type(4) {
+  left: 98%;
+  top: 23%;
+  --tam: 13px;
+}
+.destello:nth-of-type(5) {
+  left: 7%;
+  top: 74%;
+  --tam: 16px;
+  --d: -0.7s;
+}
+.destello:nth-of-type(6) {
+  left: 92%;
+  top: 72%;
+  --tam: 21px;
+  --d: -3s;
+}
+.intro {
+  font: 500 clamp(1.26rem, min(1.91vw, 2.88svh), 1.7rem)/1.27 var(--libro);
+  width: min(94%, 22em);
+}
+.intro p:first-child {
+  margin: auto;
+  max-width: 20em;
+}
+.intro p:nth-child(2) {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--acento);
+  font-size: 1.08em;
+  margin: 0.34em auto;
+}
+.intro p:nth-child(3) {
+  font-size: 0.92em;
+}
+.abrir {
+  margin-top: clamp(20px, 3.3svh, 37px);
+  min-height: 58px;
+  padding-inline: 36px;
+  font-size: 1.05rem;
+  box-shadow:
+    0 8px 20px #923f5e3d,
+    0 0 0 2px #fff9f1,
+    0 0 0 3px #d6ab79b0;
+}
+.presentacion .adorno {
+  margin-top: clamp(10px, 2.5svh, 33px);
+}
+@media (min-aspect-ratio: 19/10) {
+  .marco {
+    background-size: 100% auto;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .marco {
+    background-size: 118% 100%;
+  }
+  .nombre {
+    font-size: clamp(6rem, 16vw, 9.5rem);
+  }
+  .regalito {
+    width: min(56vw, 43svh);
+  }
+  .intro {
+    width: min(66%, 21em);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .marco::before,
+  .marco::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .marco::before {
+    background: var(--jardin) top center/126% auto no-repeat;
+    mask-image: linear-gradient(black 8%, transparent 32%);
+  }
+  .marco::after {
+    background: var(--jardin) bottom center/133% auto no-repeat;
+    mask-image: linear-gradient(transparent 64%, black 96%);
+  }
+  .marco {
+    background: var(--papel), radial-gradient(ellipse at center, #fffaf1 35%, #fff4e9 71%, #f9dbd8);
+  }
+  #portada {
+    padding-top: 54px;
+  }
+  .regalito {
+    width: min(85vw, 46svh);
+    margin-top: 0;
+    margin-bottom: 2.2svh;
+  }
+  .nombre {
+    font-size: clamp(5.5rem, 23vw, 9rem);
+    margin-top: 24px;
+  }
+  .intro {
+    width: min(95%, 21em);
+    font-size: clamp(1.18rem, 5.2vw, 1.5rem);
+    line-height: 1.32;
+  }
+  .presentacion .antetitulo {
+    font-size: clamp(0.66rem, 2.9vw, 0.84rem);
+  }
+  .presentacion .adorno {
+    margin-top: 18px;
+  }
+}
+@media (max-height: 650px) and (max-aspect-ratio: 4/5) {
+  #portada {
+    padding: 34px 10px 4px;
+  }
+  .nombre {
+    margin-top: 18px;
+    font-size: 4.9rem;
+  }
+  .regalito {
+    width: min(82vw, 39svh);
+    margin-bottom: 1svh;
+  }
+  .intro {
+    font-size: 1.125rem;
+    line-height: 1.24;
+  }
+  .abrir {
+    min-height: 52px;
+    margin-top: 17px;
+  }
+  .presentacion .adorno {
+    margin-top: 7px;
+  }
+}
+@media (max-height: 699px) and (min-aspect-ratio: 4/5) {
+  #portada {
+    padding-top: 17px;
+  }
+  .nombre {
+    font-size: 5rem;
+  }
+  .regalito {
+    width: 265px;
+  }
+  .abrir {
+    min-height: 48px;
+    margin-top: 16px;
+  }
+  .intro {
+    font-size: 1.16rem;
+  }
+}

@@ -1,0 +1,49 @@
+---
+import { Heart, Wind } from '@lucide/astro';
+import { regalo as r } from '../config/personalizacion';
+import { recurso } from '../config/recursos';
+import Luces from './Luces.astro';
+---
+
+<section id="bienvenida" class="capitulo">
+  <Luces />
+  <div class="celebracion">
+    <div class="saludo" data-entrada>
+      <span class="antetitulo">{r.fecha || 'Hoy es tu día'}</span>
+      <h2>{r.titulos.bienvenida}</h2>
+      <p>{r.felicitacion}</p>
+      <button class="adorno" data-secreto={r.secretos.corazon} aria-label="Otro corazoncito">
+        <Heart size={16} fill="currentColor" />
+      </button>
+    </div>
+    <div class="festejo" data-entrada>
+      <div class="pastel">
+        <img
+          src={recurso('pastel.webp')}
+          width="800"
+          height="800"
+          alt="Un pastel de fresas con tres velitas"
+        />
+        <div class="velas" aria-hidden="true">
+          {[1, 2, 3].map(() => (
+            <i>
+              <b></b>
+            </i>
+          ))}
+        </div>
+      </div>
+      <div class="pedir">
+        <div id="deseo">
+          <p>Pide un deseo…</p>
+          <button id="soplar" class="boton" data-confeti={String(r.animaciones.confeti)}>
+            <Wind size={20} />
+            Apagar las velas
+          </button>
+        </div>
+        <p id="deseo-cumplido" tabindex="-1" hidden>
+          {r.velas}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

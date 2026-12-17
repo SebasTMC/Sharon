@@ -1,0 +1,78 @@
+---
+import {
+  MailOpen,
+  ChevronUp,
+  CloudRain,
+  Sparkles,
+  Sun,
+  MessagesSquare,
+  Trophy,
+  Heart,
+} from '@lucide/astro';
+import { regalo as r } from '../config/personalizacion';
+import Sobre from './Sobre.astro';
+const dibujos = [CloudRain, Sparkles, Sun, MessagesSquare, Trophy, Heart];
+const parrafos = r.carta.split(/\r?\n\s*\r?\n/);
+---
+
+{r.secciones.carta && (
+  <section class="capitulo" id="carta">
+    <div data-entrada>
+      <span class="antetitulo">De {r.remitente}</span>
+      <h2>{r.titulos.carta}</h2>
+      <button class="leer" id="leer" aria-expanded="false" aria-controls="papel">
+        <Sobre />
+        <span class="boton">
+          <MailOpen size={20} />
+          Abrir mi carta
+        </span>
+      </button>
+    </div>
+    <article id="papel" aria-label="Carta" hidden tabindex="-1">
+      {parrafos.map((parrafo, i) =>
+        i === parrafos.length - 1 ? (
+          <button class="firma" data-secreto={r.secretos.firma}>
+            {parrafo}
+          </button>
+        ) : (
+          <p>{parrafo}</p>
+        ),
+      )}
+      <button class="ligero" id="guardar">
+        <ChevronUp size={19} />
+        Guardar mi carta
+      </button>
+    </article>
+  </section>
+)}
+{r.secciones.sobres && (
+  <section class="capitulo" id="sobres">
+    <div data-entrada>
+      <span class="antetitulo">Para otros días</span>
+      <h2>{r.titulos.sobres}</h2>
+      <p>Elige un sobre. Puedes volver a abrirlo cuando quieras.</p>
+    </div>
+    <div class="coleccion">
+      {r.sobres.map(({ titulo, texto, color }, i) => {
+        const Icono = dibujos[i % dibujos.length];
+        return (
+          <button
+            class="mini"
+            aria-label={titulo}
+            data-asunto={titulo}
+            data-secreto={texto}
+            style={'--color:' + color}
+            data-entrada
+          >
+            <span class="pliegue">
+              <i>
+                <Icono size={25} stroke-width={1.55} />
+              </i>
+            </span>
+            <span>{titulo.replace(/^Ábreme cuando /, '')}</span>
+          </button>
+        );
+      })}
+    </div>
+  </section>
+)}

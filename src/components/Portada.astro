@@ -1,0 +1,40 @@
+---
+import { Heart, MailOpen } from '@lucide/astro';
+import Sobre from './Sobre.astro';
+import Luces from './Luces.astro';
+import { regalo as r } from '../config/personalizacion';
+---
+
+<section id="portada" aria-labelledby="titulo" class="marco">
+  <Luces cantidad={46} />
+  <div class="presentacion">
+    <h1 id="titulo">
+      <span class="antetitulo">{r.titulos.portada}</span>
+      <span class="nombre">
+        {r.destinataria}
+        <svg class="trazo" viewBox="0 0 64 62" aria-hidden="true">
+          <path d="M3 49Q26 31 34 47C11 31 24 8 36 29C42 0 63 6 52 27Q44 40 34 49" />
+        </svg>
+      </span>
+    </h1>
+    <div class="regalito">
+      <Sobre portada />
+      {[1, 2, 3, 4, 5, 6].map(() => (
+        <i class="destello" aria-hidden="true"></i>
+      ))}
+    </div>
+    <div class="intro">
+      {r.introduccion.map((t) => (
+        <p>{t}</p>
+      ))}
+    </div>
+    <button class="boton abrir" id="abrir">
+      <MailOpen size={20} />
+      Abrir mi sorpresa
+    </button>
+    <button class="adorno" data-secreto={r.secretos.portada} aria-label="Un corazón para ti">
+      <Heart size={16} fill="currentColor" />
+    </button>
+  </div>
+  <noscript>Activa JavaScript para abrir la sorpresa.</noscript>
+</section>
