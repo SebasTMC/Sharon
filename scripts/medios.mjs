@@ -137,7 +137,9 @@ async function trasladar(origen, destino, manifiesto) {
 async function leerSeleccion(dir) {
   const archivo = join(dir, nombre);
   if (!existsSync(archivo)) {
-    throw Error('Falta publicacion/manifiesto.json. Ejecuta npm run preparar:publicacion en el equipo con los originales e incluye publicacion/ en el commit.');
+    throw Error(
+      'Falta publicacion/manifiesto.json. Ejecuta npm run preparar:publicacion en el equipo con los originales e incluye publicacion/ en el commit.',
+    );
   }
   if ((await lstat(dir)).isSymbolicLink() || !(await lstat(archivo)).isFile())
     throw Error('La selección debe estar en archivos locales sin enlaces.');
@@ -145,8 +147,14 @@ async function leerSeleccion(dir) {
   if (!Array.isArray(fotos) || !Array.isArray(musica)) throw Error('Manifiesto de publicación inválido');
   return {
     fotos: fotos.map(({ src, mini, ancho, alto }) => {
-      if (!/^foto-[a-f0-9]{20}\.webp$/.test(src) || mini !== src.replace('foto-', 'mini-') ||
-          !Number.isInteger(ancho) || !Number.isInteger(alto) || ancho < 1 || alto < 1)
+      if (
+        !/^foto-[a-f0-9]{20}\.webp$/.test(src) ||
+        mini !== src.replace('foto-', 'mini-') ||
+        !Number.isInteger(ancho) ||
+        !Number.isInteger(alto) ||
+        ancho < 1 ||
+        alto < 1
+      )
         throw Error('Foto o miniatura inválida en publicacion/manifiesto.json');
       return { src, mini, ancho, alto };
     }),
