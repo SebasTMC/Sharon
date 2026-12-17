@@ -3,13 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "npm@11.9.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "npm": ">=11"
   },
   "scripts": {
     "format": "prettier --write src scripts tests *.ts *.mjs",
     "medios": "node scripts/medios.mjs",
     "preparar:publicacion": "node scripts/medios.mjs --preparar",
+    "verificar:dist": "node scripts/verificar-pages.mjs",
+    "verificar:produccion": "node scripts/verificar-pages.mjs --remoto",
     "predev": "npm run medios",
     "dev": "astro dev",
     "prebuild": "npm run medios",

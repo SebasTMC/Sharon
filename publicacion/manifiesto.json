@@ -1,0 +1,83 @@
+{
+  "fotos": [
+    {
+      "src": "foto-92b2db365116b0a220cf.webp",
+      "mini": "mini-92b2db365116b0a220cf.webp",
+      "ancho": 1536,
+      "alto": 2048
+    },
+    {
+      "src": "foto-4205c6981c86d6d9ef91.webp",
+      "mini": "mini-4205c6981c86d6d9ef91.webp",
+      "ancho": 899,
+      "alto": 1599
+    },
+    {
+      "src": "foto-49fd7efaf7075c658219.webp",
+      "mini": "mini-49fd7efaf7075c658219.webp",
+      "ancho": 945,
+      "alto": 2048
+    },
+    {
+      "src": "foto-ade301771f386beb60b4.webp",
+      "mini": "mini-ade301771f386beb60b4.webp",
+      "ancho": 1280,
+      "alto": 960
+    },
+    {
+      "src": "foto-72a304169925a319611c.webp",
+      "mini": "mini-72a304169925a319611c.webp",
+      "ancho": 1280,
+      "alto": 960
+    },
+    {
+      "src": "foto-31b882ab537477e4641c.webp",
+      "mini": "mini-31b882ab537477e4641c.webp",
+      "ancho": 960,
+      "alto": 1280
+    },
+    {
+      "src": "foto-5850a17b8d625c67197d.webp",
+      "mini": "mini-5850a17b8d625c67197d.webp",
+      "ancho": 960,
+      "alto": 1280
+    },
+    {
+      "src": "foto-8c6482552bd2444ed6ec.webp",
+      "mini": "mini-8c6482552bd2444ed6ec.webp",
+      "ancho": 960,
+      "alto": 1280
+    },
+    {
+      "src": "foto-f4d4c27f3b3623cee1bc.webp",
+      "mini": "mini-f4d4c27f3b3623cee1bc.webp",
+      "ancho": 960,
+      "alto": 1280
+    },
+    {
+      "src": "foto-0a0eb5502208bc79df39.webp",
+      "mini": "mini-0a0eb5502208bc79df39.webp",
+      "ancho": 960,
+      "alto": 1280
+    },
+    {
+      "src": "foto-19e8eb2b670344d069fb.webp",
+      "mini": "mini-19e8eb2b670344d069fb.webp",
+      "ancho": 899,
+      "alto": 1599
+    },
+    {
+      "src": "foto-1721262459d81f04d928.webp",
+      "mini": "mini-1721262459d81f04d928.webp",
+      "ancho": 1152,
+      "alto": 2048
+    },
+    {
+      "src": "foto-f302ca90eef448f96ca7.webp",
+      "mini": "mini-f302ca90eef448f96ca7.webp",
+      "ancho": 1152,
+      "alto": 2048
+    }
+  ],
+  "musica": []
+}

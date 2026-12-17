@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readdir, readFile, writeFile, mkdir, unlink, copyFile, lstat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -121,11 +122,39 @@ async function guardar(dir, manifiesto) {
 async function trasladar(origen, destino, manifiesto) {
   await carpeta(destino);
   for (const file of archivos(manifiesto)) {
-    if (!patron.test(file) || !(await lstat(join(origen, file))).isFile())
-      throw Error('Recurso inválido');
-    await copyFile(join(origen, file), join(destino, file));
+    if (typeof file !== 'string' || !patron.test(file)) throw Error('Ruta inválida en el manifiesto');
+    const ruta = join(origen, file);
+    const info = await lstat(ruta).catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (!info?.isFile() || !info.size)
+      throw Error('Falta una copia válida del álbum en ' + ruta + '. Revisa el contenido del commit.');
+    await copyFile(ruta, join(destino, file));
   }
   await guardar(destino, manifiesto);
+}
+
+async function leerSeleccion(dir) {
+  const archivo = join(dir, nombre);
+  if (!existsSync(archivo)) {
+    throw Error('Falta publicacion/manifiesto.json. Ejecuta npm run preparar:publicacion en el equipo con los originales e incluye publicacion/ en el commit.');
+  }
+  if ((await lstat(dir)).isSymbolicLink() || !(await lstat(archivo)).isFile())
+    throw Error('La selección debe estar en archivos locales sin enlaces.');
+  const { fotos, musica } = JSON.parse(await readFile(archivo, 'utf8'));
+  if (!Array.isArray(fotos) || !Array.isArray(musica)) throw Error('Manifiesto de publicación inválido');
+  return {
+    fotos: fotos.map(({ src, mini, ancho, alto }) => {
+      if (!/^foto-[a-f0-9]{20}\.webp$/.test(src) || mini !== src.replace('foto-', 'mini-') ||
+          !Number.isInteger(ancho) || !Number.isInteger(alto) || ancho < 1 || alto < 1)
+        throw Error('Foto o miniatura inválida en publicacion/manifiesto.json');
+      return { src, mini, ancho, alto };
+    }),
+    musica: musica.map((pista) => {
+      if (!/^pista-[a-f0-9]{20}\.mp3$/.test(pista)) throw Error('Pista inválida en el manifiesto');
+      return pista;
+    }),
+  };
 }
 
 export async function preparar(
@@ -137,14 +166,10 @@ export async function preparar(
   const manifiesto = { fotos: [], musica: [] };
   await carpeta(destino);
   if (publicados) {
-    // GitHub Actions solo lee el conjunto que se preparó localmente.
-    try {
-      Object.assign(manifiesto, JSON.parse(await readFile(join(seleccion, nombre), 'utf8')));
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-    }
-    await trasladar(seleccion, destino, manifiesto);
-    return manifiesto;
+    // Un álbum vacío intencional tiene manifiesto. Uno ausente es un error de despliegue.
+    const aprobados = await leerSeleccion(seleccion);
+    await trasladar(seleccion, destino, aprobados);
+    return aprobados;
   }
 
   for (const tipo of ['fotos', 'musica']) {
@@ -190,10 +215,21 @@ export async function preparar(
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const exportar = process.argv.includes('--preparar');
-  const { fotos, musica } = await preparar(raiz, {
-    publicados: !exportar && process.env.MEDIOS_PUBLICADOS === '1',
-    exportar,
-  });
+  let publicados = !exportar && process.env.MEDIOS_PUBLICADOS === '1';
+  // Un clon limpio puede compilarse sin acceso a los originales de Sebastián.
+  if (!exportar && !process.env.MEDIOS_PUBLICADOS && existsSync(join(raiz, 'publicacion', nombre))) {
+    publicados = true;
+    for (const tipo of Object.keys(formatos)) {
+      const dir = join(raiz, 'public', tipo);
+      await carpeta(dir);
+      if ((await explorar(dir)).length) {
+        publicados = false;
+        break;
+      }
+    }
+  }
+  if (publicados) console.log('Usando las copias de publicacion/.');
+  const { fotos, musica } = await preparar(raiz, { publicados, exportar });
   console.log('Fotos procesadas: ' + fotos.length + '. Pistas: ' + musica.length + '.');
   if (exportar) console.log('Revisa publicacion/ antes de hacer un commit. No se ha subido nada.');
 }

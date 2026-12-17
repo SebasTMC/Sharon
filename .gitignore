@@ -2,14 +2,21 @@ node_modules/
 .astro/
 dist/
 .env*
-public/fotos/*
-!public/fotos/.gitkeep
-public/musica/*
-!public/musica/.gitkeep
+# Entradas privadas. Git solo necesita las carpetas vacías.
+/public/fotos/*
+!/public/fotos/.gitkeep
+/public/musica/*
+!/public/musica/.gitkeep
 test-results/
 playwright-report/
 .pruebas/
-public/assets/medios/
+/public/assets/medios/
+# Solo los derivados que se prepararon para Pages.
+/publicacion/*
+!/publicacion/manifiesto.json
+!/publicacion/foto-????????????????????.webp
+!/publicacion/mini-????????????????????.webp
+!/publicacion/pista-????????????????????.mp3
 *.log
 .DS_Store
 Thumbs.db
